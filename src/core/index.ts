@@ -25,6 +25,7 @@ export {
   updateClipRate,
   updateUpgrades,
 } from "./systems/manufacturing";
+export { milestoneCheck } from "./systems/milestones";
 export {
   buyAds,
   calculateRev,
