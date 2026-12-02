@@ -17,6 +17,8 @@
   `adjustWirePrice` takes the injected `Rng` so price drift stays deterministic (ARCH-3); 01 §5.3's WireBuyer toggle stays with commands/view because it is a button state flip.
 - 2026-11-24 — `src/core/systems/sales.ts` owns 01 §6.1–6.5 as `updateDemand`, `sellClips`, `calculateRev`, `raisePrice`, `lowerPrice`, `buyAds`.
   `updateDemand` names 01 §6.1's demand-curve step, which the spec leaves unnamed; `lowerPrice` guards in whole cents per 01-D3 and price buttons leave demand for the next tick per 01-D4.
+- 2026-12-01 — `src/core/systems/computation.ts` owns 01 §7.1–7.4 as `calculateTrust`, `addProc`, `addMem`, `calculateOperations`, `calculateCreativity`.
+  Trust-capacity guard and gift accounting follow 01-D9 (capacity first, gifts never negative); `calculateCreativity` takes no per-call parameter per 01-D10; display messages stay in the view layer.
 - 2026-11-17 — `GameState` starts with the 01 §2 inventory and grows with each section batch.
   TDD scaffolds a batch's modules first, so 03–07 fields not listed in that inventory are added when their tests are planned.
 - 2026-11-17 — Core `tsconfig` has no DOM lib.
@@ -29,5 +31,3 @@
   The factory sits beside the type it builds, returns fresh arrays per game, and leaves 03–07 fields not listed in the 01 §2 inventory for their batches; the four unspecified revenue trackers start at 0 (`GAPS.md` G-001).
 
 UI framework, server framework, and container base are deferred until the milestone that needs them.
-
-_Source: stack planning discussion and milestone 1 scaffold request, 2026-11-17; batch 01 §1 formatter tests and implementation, 2026-11-17; batch 01 §2 state tests and implementation, 2026-11-17; batch 01 §4 manufacturing scaffold, 2026-11-22; batch 01 §5 wire tests and implementation, 2026-11-24; batch 01 §6 sales tests and implementation, 2026-11-24._
