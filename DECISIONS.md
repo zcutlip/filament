@@ -19,6 +19,8 @@
   `updateDemand` names 01 §6.1's demand-curve step, which the spec leaves unnamed; `lowerPrice` guards in whole cents per 01-D3 and price buttons leave demand for the next tick per 01-D4.
 - 2026-12-01 — `src/core/systems/computation.ts` owns 01 §7.1–7.4 as `calculateTrust`, `addProc`, `addMem`, `calculateOperations`, `calculateCreativity`.
   Trust-capacity guard and gift accounting follow 01-D9 (capacity first, gifts never negative); `calculateCreativity` takes no per-call parameter per 01-D10; display messages stay in the view layer.
+- 2026-12-02 — `src/core/systems/milestones.ts` owns 01 §9 as `milestoneCheck(state)`.
+  Same-call cascading and `ceil` clip counts are verbatim; messages stay in the view layer per precedent; the flag-6 → 7 transition needs 05-owned `project35.flag` and lands with the projects batch.
 - 2026-11-17 — `GameState` starts with the 01 §2 inventory and grows with each section batch.
   TDD scaffolds a batch's modules first, so 03–07 fields not listed in that inventory are added when their tests are planned.
 - 2026-11-17 — Core `tsconfig` has no DOM lib.
