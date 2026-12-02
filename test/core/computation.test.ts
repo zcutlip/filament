@@ -284,8 +284,8 @@ describe("01 §7.3 operations", () => {
 
   test("tempOps decays by opFade once the fade delay passes", () => {
     const state = createInitialState();
-    state.memory = 100;
-    state.standardOps = 0;
+    state.memory = 1;
+    state.standardOps = 995;
     state.tempOps = 10;
     state.opFade = 1;
     state.opFadeTimer = 0;
