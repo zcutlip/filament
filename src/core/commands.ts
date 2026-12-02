@@ -2,12 +2,29 @@ import type { Game } from "./game";
 import { notImplemented } from "./internal/not-implemented";
 
 /**
+ * Player buttons with core effects built so far (spec 02 §6.5–6.6, 01
+ * §§4–7). Sliders, selectors and later-section buttons land with their
+ * owning batches.
+ */
+export type CommandType =
+  | "clipClick"
+  | "makeClipper"
+  | "makeMegaClipper"
+  | "buyWire"
+  | "buyAds"
+  | "raisePrice"
+  | "lowerPrice"
+  | "addProc"
+  | "addMem"
+  | "toggleWireBuyer";
+
+/**
  * A player action (ARCH-4). The catalog of concrete command types is derived
  * from the buttons, sliders and selectors in spec 02 and is added with those
  * batches; this is the transport envelope every command shares.
  */
 export interface Command {
-  readonly type: string;
+  readonly type: CommandType;
   readonly args?: Readonly<Record<string, unknown>>;
 }
 

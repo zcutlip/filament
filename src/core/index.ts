@@ -1,4 +1,4 @@
-export type { Command, CommandResult } from "./commands";
+export type { Command, CommandResult, CommandType } from "./commands";
 export { executeCommand } from "./commands";
 export { fmtGrouped, fmtMoney, numberCruncher, timeCruncher } from "./format";
 export type { Game, NewGameOptions } from "./game";
@@ -10,6 +10,7 @@ export { deserializeSave, serializeSave } from "./save";
 export type { GameState } from "./state";
 export { createInitialState } from "./state";
 export { step } from "./step";
+export { buttonUpdate } from "./systems/buttonUpdate";
 export {
   addMem,
   addProc,
