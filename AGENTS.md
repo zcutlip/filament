@@ -55,3 +55,7 @@ The spec was written by reading the original and has not been implemented before
 ## 7. Reporting
 
 At every TDD gate (`docs/product/TDD.md`), at the end of each milestone, and whenever you stop to ask, give the user a short report: what is done and verified, what is open in `GAPS.md`, and what you need decided next.
+
+## 8. Delegation
+
+- **A failed delegation is a hard stop.** Do not work around it or take some other action. Report the failure to the user or the calling agent.
