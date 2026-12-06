@@ -1,5 +1,6 @@
 import type { Game } from "./game";
-import { notImplemented } from "./internal/not-implemented";
+import { fmtGrouped, fmtMoney, numberCruncher } from "./format";
+import { canAffordAdd } from "./systems/computation";
 
 /**
  * Renderer- and input-neutral view of the game (ARCH-5): phase-1 panels,
@@ -62,6 +63,55 @@ export interface ViewModel {
 }
 
 /** Pure function of state (ARCH-5). */
-export function getViewModel(_game: Game): ViewModel {
-  return notImplemented("getViewModel");
+export function getViewModel(game: Game): ViewModel {
+  const state = game.state;
+  const phase1 = state.humanFlag === 1;
+  const canAffordCompute = canAffordAdd(state);
+  return {
+    tick: state.ticks,
+    clipsHeader: fmtGrouped(Math.ceil(state.clips)),
+    clipsTooltip: numberCruncher(state.clips, 1),
+    businessVisible: phase1,
+    funds: `$${fmtMoney(state.funds)}`,
+    revVisible: state.revPerSecFlag === 1,
+    avgRev: `$${fmtMoney(state.avgRev)}`,
+    avgClipsSold: fmtGrouped(Math.round(state.avgSales)),
+    unsoldInventory: fmtGrouped(Math.floor(state.unsoldClips)),
+    margin: state.margin.toFixed(2),
+    demand: `${fmtGrouped(Math.round(state.demand * 10))}%`,
+    marketingLevel: state.marketingLvl,
+    adCost: `$${fmtMoney(state.adCost)}`,
+    manufacturingVisible: phase1,
+    clipRate: fmtGrouped(state.clipRate),
+    wireBuyerVisible: state.wireBuyerFlag === 1,
+    wireBuyerStatus: state.wireBuyerStatus === 1 ? "ON" : "OFF",
+    wire: fmtGrouped(Math.floor(state.wire)),
+    wireUnit: state.wire === 1 ? "inch" : "inches",
+    wireCost: String(state.wireCost),
+    autoClipperVisible: state.autoClipperFlag === 1,
+    clipmakerLevel: state.clipmakerLevel,
+    clipperCost: `$${fmtMoney(state.clipperCost)}`,
+    megaClipperVisible: state.megaClipperFlag === 1,
+    megaClipperLevel: state.megaClipperLevel,
+    megaClipperCost: `$${fmtMoney(state.megaClipperCost)}`,
+    trustVisible: phase1,
+    trust: fmtGrouped(Math.floor(state.trust)),
+    nextTrust: fmtGrouped(Math.floor(state.nextTrust)),
+    operations: fmtGrouped(Math.floor(state.operations)),
+    maxOperations: fmtGrouped(state.memory * 1000),
+    creativityVisible: state.creativityOn,
+    creativity: fmtGrouped(Math.round(state.creativity)),
+    enables: {
+      makePaperclip: state.wire >= 1,
+      wire: state.funds >= state.wireCost,
+      autoClipper: state.funds >= state.clipperCost,
+      megaClipper: state.funds >= state.megaClipperCost,
+      lowerPrice: state.margin > 0.01,
+      raisePrice: true,
+      marketing: state.funds >= state.adCost,
+      processors: canAffordCompute,
+      memory: canAffordCompute,
+      wireBuyer: true,
+    },
+  };
 }
