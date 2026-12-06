@@ -13,12 +13,21 @@ export function calculateTrust(state: GameState): void {
   }
 }
 
-function canAffordAdd(state: GameState): boolean {
-  return state.trust > state.processors + state.memory || state.swarmGifts > 0;
+/**
+ * Shared affordability rule for the Processors and Memory buttons (01 §7.2,
+ * 02 §6.8, 01-D9). Used by the actions themselves and by the view's enable
+ * flags so the two never drift.
+ */
+export function canAffordAdd(state: GameState): boolean {
+  return hasTrustCapacity(state) || state.swarmGifts > 0;
+}
+
+function hasTrustCapacity(state: GameState): boolean {
+  return state.trust > state.processors + state.memory;
 }
 
 function usesGift(state: GameState): boolean {
-  return state.humanFlag === 0 && !(state.trust > state.processors + state.memory);
+  return state.humanFlag === 0 && !hasTrustCapacity(state);
 }
 
 export function addProc(state: GameState): void {
