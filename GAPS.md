@@ -36,3 +36,27 @@ entry follows `AGENTS.md` §4.
   persisting adds six fields to 08 §4.1, which 08 §4.3 currently lists as not
   persisted, while 08-P10 recommends persisting. Decide before the 08 batch.
 - **Status:** fresh state resolved; load path open, awaiting the save-set ruling.
+
+## G-002 — Restoring an RNG state from another algorithm or a malformed save
+
+- **Spec:** 00-overview §4 (RNG state saved); requirements ARCH-3, ARCH-7; `src/core/rng.ts` `RngState`/`restoreRng`.
+- **Issue:** `RngState` records `{ algorithm, state }` so a save from an older build can
+  be "rejected or migrated" (module comment), but no document says which. ARCH-7 only
+  covers unknown save-format versions, not an RNG whose algorithm or state length no
+  longer matches the build. The same hole exists for a structurally valid but
+  truncated or non-numeric `state`, which `restoreRng` would receive from an imported
+  or hand-edited save (AGENTS.md §6 treats imports as untrusted).
+- **Decision needed:** on `restoreRng` with an unknown `algorithm`, or a `state` the
+  algorithm cannot accept: throw a load error, or migrate (for example seed a fresh
+  stream and warn), or fall back deterministically.
+- **Options:**
+  - Throw a typed load error naming the algorithm; the save system reports it per
+    ARCH-7 ("rejected with a clear message rather than loaded partially"). Replay
+    fidelity is preserved because a mismatched stream is never silently substituted.
+  - Migrate: continue play with a new stream derived from the stored state. Keeps
+    players moving but breaks ARCH-3 replay for that save.
+- **Recommendation:** throw a clear load error for both unknown algorithm and
+  unusable state; reject rather than migrate, matching ARCH-7's reject-not-partial
+  rule and ARCH-3's replay guarantee.
+- **Status:** open; `test/core/rng.test.ts` covers create/restore round trips only, and
+  the rejection path stays untested until this is ruled on.
