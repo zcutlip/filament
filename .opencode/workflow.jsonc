@@ -1,10 +1,9 @@
 {
   "enabled": true,
   "mode": "steer",
-  "workflow": "tdd-scaffold-red-green-refactor",
+  "workflow": "tdd",
   "version": 1,
   "contract": "AGENTS.md",
-  "playbook": "tdd",
   "paths": {
     "tests": ["test/**/*.test.ts"],
     "impl": ["src/**"],
