@@ -26,7 +26,9 @@
   // Ordered allow/deny/ask rules; the last matching rule wins.
   "permissions": [],
   // Plugins loaded for this project.
-  "plugins": [],
+  "plugins": [
+    "/Users/zach/Sync/Projects/src/workflow-supervisor/src/plugins/workflow-supervisor"
+  ],
   // Provider and model overrides.
   "providers": {},
   // Named local directories or Git repositories for supporting context.
