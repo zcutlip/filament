@@ -25,8 +25,8 @@
   TDD scaffolds a batch's modules first, so 03–07 fields not listed in that inventory are added when their tests are planned.
 - 2026-11-17 — Core `tsconfig` has no DOM lib.
   Type-checking rejects browser globals in the core, enforcing ARCH-1; the UI milestone gets its own config.
-- 2026-11-17 — RNG saves as `{ algorithm, state }`; the concrete PRNG is chosen in its RED/GREEN batch.
-  The algorithm name keeps save compatibility checkable (ARCH-3, ARCH-7).
+- 2026-12-30 — RNG is mulberry32 with a 32-bit word state, saved as `{ algorithm: "mulberry32", state: [word] }`.
+  A small seedable PRNG with uniform `[0, 1)` draws and a JSON-safe snapshot (ARCH-3, ARCH-7); unknown-algorithm and malformed-state handling stays open in `GAPS.md` G-002.
 - 2026-11-17 — Formatters use `Intl.NumberFormat("en-US")` (spec 01 §1.1–1.2, 01-D11).
   Default half-expand rounding matches "half away from zero", and output never follows the host locale; a tiny negative that rounds to zero prints `0`, not `-0`.
 - 2026-11-17 — Initial state lives in `src/core/state.ts` as `createInitialState()` (spec 01 §2).
