@@ -5,7 +5,7 @@
   "version": 1,
   "contract": "AGENTS.md",
   "paths": {
-    "tests": ["test/**/*.test.ts"],
+    "tests": ["test/**/*.ts"],
     "impl": ["src/**"],
     "docs": ["docs/**", "README.md", "DECISIONS.md", "GAPS.md"],
     "config": ["package.json", "tsconfig.json", "biome.json*", ".gitignore"]
