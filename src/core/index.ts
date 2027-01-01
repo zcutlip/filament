@@ -55,6 +55,7 @@ export {
   findBiggestPayoff,
   generateGrid,
   newTourney,
+  pickMove,
   pickStrats,
   pickWinner,
   runTourney,

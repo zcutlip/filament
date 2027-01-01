@@ -212,6 +212,9 @@ export interface GameState {
   tourneyLvl: number;
   allStrats: StrategyState[];
   strats: StrategyState[];
+  roster: StrategyState[];
+  hStrat: StrategyState | null;
+  vStrat: StrategyState | null;
   aa: number;
   ab: number;
   ba: number;
@@ -448,6 +451,9 @@ export function createInitialState(): GameState {
     tourneyLvl: 1,
     allStrats,
     strats: [randomStrategy],
+    roster: [],
+    hStrat: null,
+    vStrat: null,
     aa: 0,
     ab: 0,
     ba: 0,
