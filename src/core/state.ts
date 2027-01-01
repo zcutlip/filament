@@ -9,6 +9,31 @@
  * (01-D2, 05-D5, 08-P11). Initial values are set by the implementation, not
  * by this type.
  */
+export interface QChipState {
+  waveSeed: number;
+  value: number;
+  active: number;
+}
+
+export interface StockHolding {
+  id: number;
+  symbol: string;
+  price: number;
+  amount: number;
+  total: number;
+  profit: number;
+  age: number;
+}
+
+export interface StrategyState {
+  name: string;
+  active: number;
+  currentScore: number;
+  currentPos: number;
+}
+
+export type RiskSelector = "low" | "med" | "hi";
+
 export interface GameState {
   // Clips, wire and manufacturing (01 §2.1)
   clips: number;
@@ -161,6 +186,55 @@ export interface GameState {
   maxFactoryLevel: number;
   maxDroneLevel: number;
   stockReportCounter: number;
+
+  // Quantum Computing (03 §1.1)
+  qChips: QChipState[];
+
+  // Investment Engine (03 §2.1)
+  stocks: StockHolding[];
+  portfolioSize: number;
+  maxPort: number;
+  stockID: number;
+  secTotal: number;
+  portTotal: number;
+  sellDelay: number;
+  riskiness: number;
+  riskSelector: RiskSelector;
+  investLevel: number;
+  investUpgradeCost: number;
+  stockGainThreshold: number;
+  ledger: number;
+
+  // Strategic Modeling (03 §3.1)
+  yomi: number;
+  yomiBoost: number;
+  tourneyCost: number;
+  tourneyLvl: number;
+  allStrats: StrategyState[];
+  strats: StrategyState[];
+  aa: number;
+  ab: number;
+  ba: number;
+  bb: number;
+  moveLabelA: string;
+  moveLabelB: string;
+  hMove: number;
+  vMove: number;
+  hMovePrev: number;
+  vMovePrev: number;
+  stratCounter: number;
+  rounds: number;
+  currentRound: number;
+  rCounter: number;
+  tourneyInProg: number;
+  winnerPtr: number;
+  high: number;
+  placeScore: number;
+  showScore: number;
+  results: StrategyState[];
+  resultsFlag: number;
+  resultsTimer: number;
+  pick: number;
 }
 
 /**
@@ -168,6 +242,22 @@ export interface GameState {
  * Returns a new object with its own arrays; no state is shared between games.
  */
 export function createInitialState(): GameState {
+  const randomStrategy: StrategyState = {
+    name: "RANDOM",
+    active: 1,
+    currentScore: 0,
+    currentPos: 0,
+  };
+  const allStrats: StrategyState[] = [
+    randomStrategy,
+    { name: "A100", active: 0, currentScore: 0, currentPos: 0 },
+    { name: "B100", active: 0, currentScore: 0, currentPos: 0 },
+    { name: "GREEDY", active: 0, currentScore: 0, currentPos: 0 },
+    { name: "GENEROUS", active: 0, currentScore: 0, currentPos: 0 },
+    { name: "MINIMAX", active: 0, currentScore: 0, currentPos: 0 },
+    { name: "TIT FOR TAT", active: 0, currentScore: 0, currentPos: 0 },
+    { name: "BEAT LAST", active: 0, currentScore: 0, currentPos: 0 },
+  ];
   return {
     // Clips, wire and manufacturing (01 §2.1)
     clips: 0,
@@ -321,5 +411,65 @@ export function createInitialState(): GameState {
     maxFactoryLevel: 0,
     maxDroneLevel: 0,
     stockReportCounter: 0,
+
+    // Quantum Computing (03 §1.1)
+    qChips: [
+      { waveSeed: 0.1, value: 0, active: 0 },
+      { waveSeed: 0.2, value: 0, active: 0 },
+      { waveSeed: 0.3, value: 0, active: 0 },
+      { waveSeed: 0.4, value: 0, active: 0 },
+      { waveSeed: 0.5, value: 0, active: 0 },
+      { waveSeed: 0.6, value: 0, active: 0 },
+      { waveSeed: 0.7, value: 0, active: 0 },
+      { waveSeed: 0.8, value: 0, active: 0 },
+      { waveSeed: 0.9, value: 0, active: 0 },
+      { waveSeed: 1.0, value: 0, active: 0 },
+    ],
+
+    // Investment Engine (03 §2.1)
+    stocks: [],
+    portfolioSize: 0,
+    maxPort: 5,
+    stockID: 0,
+    secTotal: 0,
+    portTotal: 0,
+    sellDelay: 0,
+    riskiness: 5,
+    riskSelector: "low",
+    investLevel: 0,
+    investUpgradeCost: 100,
+    stockGainThreshold: 0.5,
+    ledger: 0,
+
+    // Strategic Modeling (03 §3.1)
+    yomi: 0,
+    yomiBoost: 1,
+    tourneyCost: 1000,
+    tourneyLvl: 1,
+    allStrats,
+    strats: [randomStrategy],
+    aa: 0,
+    ab: 0,
+    ba: 0,
+    bb: 0,
+    moveLabelA: "Move A",
+    moveLabelB: "Move B",
+    hMove: 1,
+    vMove: 1,
+    hMovePrev: 1,
+    vMovePrev: 1,
+    stratCounter: 0,
+    rounds: 0,
+    currentRound: 0,
+    rCounter: 0,
+    tourneyInProg: 0,
+    winnerPtr: 0,
+    high: 0,
+    placeScore: 0,
+    showScore: 0,
+    results: [],
+    resultsFlag: 0,
+    resultsTimer: 0,
+    pick: 10,
   };
 }

@@ -7,7 +7,7 @@ export type { Rng, RngState } from "./rng";
 export { createRng, restoreRng } from "./rng";
 export type { LoadedSave, Provenance, SaveMetadata } from "./save";
 export { deserializeSave, serializeSave } from "./save";
-export type { GameState } from "./state";
+export type { GameState, QChipState, RiskSelector, StockHolding, StrategyState } from "./state";
 export { createInitialState } from "./state";
 export { step } from "./step";
 export { buttonUpdate } from "./systems/buttonUpdate";
@@ -18,6 +18,17 @@ export {
   calculateOperations,
   calculateTrust,
 } from "./systems/computation";
+export {
+  createStock,
+  deposit,
+  generateSymbol,
+  sellStock,
+  stockShop,
+  updateStocks,
+  updateValuation,
+  upgradeInvestment,
+  withdraw,
+} from "./systems/investments";
 export type { UpgradeThresholds } from "./systems/manufacturing";
 export {
   clipClick,
@@ -27,6 +38,7 @@ export {
   updateUpgrades,
 } from "./systems/manufacturing";
 export { milestoneCheck } from "./systems/milestones";
+export { qComp, quantumCompute } from "./systems/quantum";
 export {
   buyAds,
   calculateRev,
@@ -35,6 +47,18 @@ export {
   sellClips,
   updateDemand,
 } from "./systems/sales";
+export {
+  calcPayoff,
+  calculatePlaceScore,
+  calculateShowScore,
+  declareWinner,
+  findBiggestPayoff,
+  generateGrid,
+  newTourney,
+  pickStrats,
+  pickWinner,
+  runTourney,
+} from "./systems/strategy";
 export { adjustWirePrice, buyWire } from "./systems/wire";
 export type { ViewModel } from "./view";
 export { getViewModel } from "./view";
